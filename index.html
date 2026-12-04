@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="ICMR STS Research Questionnaire - Offline Data Collection App for Invigilators">
+  <meta name="theme-color" content="#f0f4f8">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>ICMR STS Questionnaire</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>">
+  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+  <!-- HIDDEN FILE INPUT FOR IMPORT -->
+  <input type="file" id="import-file" accept=".json" onchange="importJSON(event)">
+
+  <!-- ===== WELCOME SPLASH (Designer Animated Screen) ===== -->
+  <div id="screen-welcome" class="screen welcome-screen">
+
+    <!-- Floating Blob Graphics Inspired by Logo Colors -->
+    <div class="welcome-blobs">
+      <!-- Blue Blob -->
+      <svg class="blob blob-blue" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#1565D8"
+          d="M45,-76.4C58,-69.1,68.2,-55.8,75.4,-41.4C82.5,-27.1,86.6,-11.7,85.5,3.4C84.4,18.4,78.2,33.1,68.9,45.2C59.6,57.2,47.2,66.5,32.8,73.5C18.4,80.5,2,85.2,-13.4,83.4C-28.8,81.6,-43.3,73.4,-56.3,62.8C-69.3,52.2,-80.9,39.1,-86.6,23.3C-92.2,7.4,-91.9,-11.3,-84.9,-27.2C-77.9,-43,-64.3,-56,-50.2,-63.7C-36.1,-71.4,-21.5,-73.8,-5.5,-75.4C10.6,-77.1,28,-77.8,45,-76.4Z"
+          transform="translate(100 100)" />
+      </svg>
+      <!-- Red Blob -->
+      <svg class="blob blob-red" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#FF3B30"
+          d="M37.3,-64.1C47.8,-55.7,55.4,-43.3,63,-30.2C70.6,-17,78.2,-3.1,76.5,9.6C74.8,22.3,63.9,33.8,52.8,44.2C41.6,54.6,30.3,63.9,16.8,69.5C3.4,75.1,-12.3,77,-27.2,73.3C-42.1,69.6,-56.2,60.2,-66.3,47.1C-76.4,34.1,-82.5,17,-82.8,-0.2C-83.1,-17.4,-77.6,-34.8,-66.9,-47.9C-56.1,-61,-40.1,-69.9,-25.1,-73.2C-10.1,-76.5,3.9,-74.2,16.6,-69.7C29.3,-65.2,40.8,-58.5,37.3,-64.1Z"
+          transform="translate(100 100)" />
+      </svg>
+      <!-- Yellow Blob -->
+      <svg class="blob blob-yellow" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#F4B000"
+          d="M49.2,-74.8C61.3,-68.8,66.8,-51.7,71.2,-35.8C75.6,-19.9,78.8,-5.3,75.9,8.3C73,21.9,64,34.3,53.2,45C42.4,55.7,29.8,64.7,15.2,69.6C0.6,74.5,-16,75.2,-31.2,70C-46.4,64.8,-60.1,53.8,-68.9,40C-77.6,26.2,-81.4,9.6,-78.9,-5.8C-76.3,-21.3,-67.4,-35.6,-55.8,-45.7C-44.2,-55.8,-29.9,-61.7,-15.8,-67C-1.7,-72.3,12.2,-77,26.4,-78.4C40.6,-79.8,54.1,-77.9,49.2,-74.8Z"
+          transform="translate(100 100)" />
+      </svg>
+      <!-- Green Blob -->
+      <svg class="blob blob-green" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#16A34A"
+          d="M41.7,-71.4C53.7,-64.3,62.8,-52.1,70.2,-39.1C77.6,-26.1,83.3,-13,84.1,0.5C84.9,14,80.8,28,73.4,40.7C66,53.4,55.3,64.8,42.2,72.6C29.1,80.4,14.5,84.6,0.3,84C-13.8,83.5,-27.7,78.2,-39.8,69.9C-51.9,61.6,-62.3,50.3,-69.5,37.3C-76.8,24.3,-80.9,9.6,-79.6,-4.5C-78.3,-18.6,-71.6,-32,-62.1,-42.6C-52.6,-53.2,-40.3,-61,-27.9,-67.5C-15.5,-74,-3,-79.2,10.2,-78.6C23.4,-78,36.8,-71.6,41.7,-71.4Z"
+          transform="translate(100 100)" />
+      </svg>
+    </div>
+
+    <!-- Main Card Container -->
+    <div class="welcome-content">
+      <div class="welcome-logo-wrapper">
+        <img src="logo.png" alt="ICMR STS" class="welcome-logo" onerror="this.src='icon-192.png'">
+      </div>
+
+      <div class="welcome-text-anim">
+        <h1 class="welcome-title">ICMR STS Research</h1>
+        <p class="welcome-subtitle">Irrational Antibiotic Use &amp; Non-Adherence Study</p>
+      </div>
+
+      <!-- Modern Glassmorphism Welcome Card matching Mockup -->
+      <div class="welcome-card-wrapper" id="welcome-user-card">
+        <div class="welcome-card-modern">
+          <!-- Inner Corner Accent Shapes & Dots -->
+          <div class="w-card-bg-shapes">
+            <div class="w-shape shape-top-left-blue"></div>
+            <div class="w-shape shape-top-right-yellow"></div>
+            <div class="w-shape shape-bottom-right-green"></div>
+            <div class="w-dot dot-blue"></div>
+            <div class="w-dot dot-yellow"></div>
+            <div class="w-dot dot-green"></div>
+          </div>
+
+          <div class="welcome-card-inner">
+            <div class="welcome-greeting-prefix" id="welcome-greeting-prefix">Welcome back,</div>
+
+            <div class="welcome-name-row">
+              <!-- Left Sparkle Rays -->
+              <span class="sparkle-rays rays-left">
+                <span class="ray ray-top"></span>
+                <span class="ray ray-mid"></span>
+                <span class="ray ray-bot"></span>
+              </span>
+
+              <h2 class="welcome-name-title" id="welcome-name-title">Invigilator!</h2>
+
+              <!-- Right Sparkle Rays -->
+              <span class="sparkle-rays rays-right">
+                <span class="ray ray-top"></span>
+                <span class="ray ray-mid"></span>
+                <span class="ray ray-bot"></span>
+              </span>
+            </div>
+
+            <!-- Role Pill Badge -->
+            <div class="welcome-role-badge">
+              <span class="role-icon-box">📋</span>
+              <span class="role-text" id="welcome-role-text">Invigilator</span>
+              <span class="role-arrow">→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGOUT CONFIRMATION MODAL ===== -->
+  <div id="logout-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-icon">🚪</div>
+      <h3>Sign Out?</h3>
+      <p>You'll need your ID and password to sign back in.</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" onclick="closeLogoutModal()">Cancel</button>
+        <button class="modal-btn confirm" onclick="confirmLogout()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EXIT / SAVE PROGRESS MODAL ===== -->
+  <div id="exit-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-icon">💾</div>
+      <h3>Save &amp; Exit?</h3>
+      <p>Your current interview answers will be saved so you can resume anytime.</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" onclick="closeExitModal()">Continue Interview</button>
+        <button class="modal-btn confirm" onclick="confirmExitInterview()">Save &amp; Exit</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FULLSCREEN RETURN OVERLAY ===== -->
+  <div id="fullscreen-overlay" class="modal-overlay" style="display:none;">
+    <div class="modal-card">
+      <div class="modal-icon">⛶</div>
+      <h3>Fullscreen Mode</h3>
+      <p id="fullscreen-overlay-msg">Tap here to return to fullscreen</p>
+      <div class="modal-actions">
+        <button class="modal-btn cancel" onclick="dismissFullscreenOverlay()">Not Now</button>
+        <button class="modal-btn confirm" id="fullscreen-return-btn" style="background: var(--accent);"
+          onclick="goFullscreen()">Return to Fullscreen</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN SCREEN (Designer Mockup Match) ===== -->
+  <div id="screen-login" class="screen">
+    <!-- Ambient Background Decorative Elements -->
+    <div class="login-bg-shapes">
+      <div class="bg-orb orb-top-left-blue"></div>
+      <div class="bg-orb orb-top-right-yellow"></div>
+      <div class="bg-dots grid-dots-left"></div>
+      <div class="bg-dots grid-dots-right"></div>
+
+      <!-- Bottom Medical DNA SVG -->
+      <svg class="login-dna-svg" viewBox="0 0 120 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M20 0C90 70 90 210 20 280" stroke="#7dd3fc" stroke-width="4" opacity="0.6" />
+        <path d="M100 0C30 70 30 210 100 280" stroke="#38bdf8" stroke-width="4" opacity="0.6" />
+        <line x1="35" y1="35" x2="85" y2="35" stroke="#bae6fd" stroke-width="3" opacity="0.6" />
+        <line x1="25" y1="95" x2="95" y2="95" stroke="#bae6fd" stroke-width="3" opacity="0.6" />
+        <line x1="35" y1="155" x2="85" y2="155" stroke="#bae6fd" stroke-width="3" opacity="0.6" />
+        <line x1="25" y1="215" x2="95" y2="215" stroke="#bae6fd" stroke-width="3" opacity="0.6" />
+      </svg>
+
+      <!-- Bottom Layered Waves -->
+      <div class="bottom-waves-container">
+        <div class="wave-layer wave-layer-1"></div>
+        <div class="wave-layer wave-layer-2"></div>
+      </div>
+    </div>
+
+    <!-- Login Container -->
+    <div class="login-container">
+      <!-- Top Brand Header -->
+      <div class="login-brand-header">
+        <div class="login-logo-card">
+          <img src="logo.png" alt="ICMR STS Logo" class="login-logo-img" onerror="this.src='icon-192.png'">
+        </div>
+        <h1 class="login-app-title">ICMR STS Research</h1>
+        <p class="login-app-sub">Irrational Antibiotic Use &amp; Non-Adherence Study</p>
+        <div class="accent-pill-indicator">
+          <span class="pill-seg seg-blue"></span>
+          <span class="pill-seg seg-green"></span>
+          <span class="pill-seg seg-yellow"></span>
+        </div>
+      </div>
+
+      <!-- Main Login Card -->
+      <div class="login-card-modern">
+        <div class="card-user-header">
+          <div class="user-avatar-circle">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+              <path
+                d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+            </svg>
+          </div>
+          <div class="user-header-text">
+            <h2>Login</h2>
+            <p>Access your account</p>
+          </div>
+        </div>
+
+        <div class="login-form-group">
+          <!-- ID Input -->
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+              </svg>
+            </span>
+            <input type="text" id="login-input" placeholder="Enter ID (e.g. 26001 or INV01)" autocomplete="off"
+              autocapitalize="characters">
+          </div>
+
+          <!-- Password Input -->
+          <div class="input-wrapper">
+            <span class="input-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z" />
+              </svg>
+            </span>
+            <input type="password" id="login-password" placeholder="Password" autocomplete="off">
+            <button type="button" class="password-toggle-btn" onclick="togglePasswordVisibility()"
+              title="Toggle Password">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z" />
+              </svg>
+            </button>
+          </div>
+
+          <p class="id-hint-text">Use your assigned ID (26001 – 26100, INV01 – INV16, or ADMIN_99)</p>
+        </div>
+
+        <button class="login-submit-btn" onclick="login()">
+          <span>Login</span>
+          <span class="btn-arrow-icon">→</span>
+        </button>
+
+        <div class="login-card-footer">
+          <span>Secure</span> • <span>Research</span> • <span>Better Health</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== DASHBOARD SCREEN ===== -->
+  <div id="screen-dashboard" class="screen">
+    <div class="header-bar">
+      <div class="header-brand">
+        <img src="logo.png" alt="ICMR STS" class="app-logo" onerror="this.src='icon-192.png'">
+        <span class="logo">ICMR STS</span>
+      </div>
+      <div class="header-actions">
+        <span id="online-status">🟢 Online</span>
+        <span id="user-badge"></span>
+        <button onclick="toggleTheme()" title="Toggle theme">🌓</button>
+        <button id="fullscreen-btn" onclick="toggleFullscreen()" title="Toggle Fullscreen">⛶</button>
+        <button id="install-btn" onclick="installApp()" title="Install App">📲</button>
+        <button onclick="showLogoutModal()" title="Logout">🚪</button>
+      </div>
+    </div>
+    <div class="dashboard-content">
+      <!-- Personal Quota / Progress Pill -->
+      <div class="my-quota-bar" id="my-quota-bar">
+        <span class="my-quota-pill">🎯 My Completed: <strong id="my-completed-count">0</strong></span>
+        <span class="my-quota-sub" id="my-quota-id"></span>
+      </div>
+
+      <!-- Stats -->
+      <div class="stats-grid">
+        <div class="stat-card stat-blue">
+          <div class="stat-value" id="stat-total">0</div>
+          <div class="stat-label">Total (All)</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card stat-green">
+          <div class="stat-value" id="stat-completed">0</div>
+          <div class="stat-label">Completed</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card stat-teal">
+          <div class="stat-value" id="stat-progress">0</div>
+          <div class="stat-label">In Progress</div>
+          <div class="stat-accent"></div>
+        </div>
+        <div class="stat-card stat-orange">
+          <div class="stat-value" id="stat-pending">0</div>
+          <div class="stat-label">Pending Sync</div>
+          <div class="stat-accent"></div>
+        </div>
+      </div>
+
+      <!-- Occupation Charts -->
+      <div class="dashboard-chart-card">
+        <div class="occ-header">
+          <span class="occ-header-title">Occupational Groups</span>
+        </div>
+        <div class="radial-charts-container" id="dashboard-charts">
+          <!-- Dynamically populated by app.js -->
+        </div>
+      </div>
+
+      <!-- New Interview (Hero Card) -->
+      <button class="new-interview-card" onclick="startNewInterview()">
+        <div class="ni-left">
+          <span class="ni-icon">➕</span>
+          <div class="ni-text">
+            <div class="ni-title">New Interview</div>
+            <div class="ni-sub">Start a new interview process</div>
+          </div>
+        </div>
+        <span class="ni-arrow">›</span>
+      </button>
+
+      <!-- Collector Resume-Only Drafts Banner (hidden unless collector has in-progress drafts) -->
+      <div id="collector-drafts-banner" class="collector-drafts-banner" style="display:none;">
+        <div class="cdb-header">
+          <span>⏳ Resume Unfinished Interview</span>
+          <span class="cdb-count" id="collector-drafts-count">0</span>
+        </div>
+        <div id="collector-drafts-list" class="cdb-list"></div>
+      </div>
+
+      <!-- Actions -->
+      <div class="action-grid">
+        <button class="action-card" onclick="manualSync()" id="sync-btn">
+          <span class="ac-icon ac-blue">🔄</span>
+          <div class="ac-text">
+            <div class="ac-title" id="sync-card-title">Sync All Devices</div>
+            <div class="ac-sub" id="sync-card-sub">Keep data up to date</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+        <button class="action-card" onclick="showDataView()" id="view-data-btn">
+          <span class="ac-icon ac-purple">📊</span>
+          <div class="ac-text">
+            <div class="ac-title" id="view-data-title">View Data</div>
+            <div class="ac-sub" id="view-data-sub">Explore your records</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+        <button class="action-card" onclick="exportExcel()" id="dash-export-excel-btn">
+          <span class="ac-icon ac-green" style="display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="5" y="2" width="16" height="20" rx="2.5" fill="#22c55e" />
+              <rect x="12" y="5.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+              <rect x="12" y="9.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+              <rect x="12" y="13.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+              <rect x="12" y="17.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+              <rect x="2" y="6" width="11" height="12" rx="2" fill="#15803d" stroke="#ffffff" stroke-width="1.2" />
+              <path d="M5 9.2L10 14.8M10 9.2L5 14.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div class="ac-text">
+            <div class="ac-title">Export Excel</div>
+            <div class="ac-sub">Download as Excel file</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+        <button class="action-card" onclick="exportJSON()" id="dash-export-json-btn">
+          <span class="ac-icon ac-yellow">📤</span>
+          <div class="ac-text">
+            <div class="ac-title">Export JSON</div>
+            <div class="ac-sub">Download as JSON file</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+        <button class="action-card" onclick="exportMyPDF()" id="dash-export-pdf-btn">
+          <span class="ac-icon ac-red">📄</span>
+          <div class="ac-text">
+            <div class="ac-title" id="dash-pdf-title">Export My PDF</div>
+            <div class="ac-sub" id="dash-pdf-sub">Only my records</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+        <button class="action-card" onclick="showLeaderboard()" id="dash-leaderboard-btn">
+          <span class="ac-icon ac-gold">🏆</span>
+          <div class="ac-text">
+            <div class="ac-title">Leaderboard</div>
+            <div class="ac-sub">Rankings &amp; counts</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+        <button class="action-card ac-full" onclick="triggerImport()" id="dash-import-btn">
+          <span class="ac-icon ac-pink">📂</span>
+          <div class="ac-text">
+            <div class="ac-title">Import Data</div>
+            <div class="ac-sub">Upload new data</div>
+          </div>
+          <span class="ac-arrow">›</span>
+        </button>
+      </div>
+
+      <!-- Recent Records -->
+      <div class="recent-header" id="recent-section-header">
+        <span class="section-title">⏱ My Recent Interviews</span>
+        <span class="view-all" onclick="showDataView()">View All →</span>
+      </div>
+      <div id="recent-list"></div>
+    </div>
+  </div>
+
+  <!-- ===== QUESTIONNAIRE SCREEN ===== -->
+  <div id="screen-questionnaire" class="screen">
+    <!-- Ambient Background Decor -->
+    <div class="q-bg-decor">
+      <div class="q-orb q-orb-top-left"></div>
+      <div class="q-orb q-orb-top-right"></div>
+      <div class="q-dots q-dots-top"></div>
+      <div class="q-dots q-dots-bottom"></div>
+      <div class="bottom-waves-container">
+        <div class="wave-layer wave-layer-1"></div>
+        <div class="wave-layer wave-layer-2"></div>
+      </div>
+    </div>
+
+    <div class="q-screen-inner">
+      <!-- Top Bar with Section Jumper -->
+      <div class="q-top-bar">
+        <div class="q-patient-pill" id="q-patient-badge">📋 Interview</div>
+        <div class="section-jumper-wrap" id="section-jumper-wrap">
+          <button type="button" class="section-jumper-btn" id="section-jumper-btn" onclick="toggleSectionJumper(event)"
+            title="Jump to Section">
+            <span class="sj-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="3" y="2" width="18" height="20" rx="4" fill="#3b82f6" />
+                <path d="M7 8H17M7 12H17M7 16H13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span id="section-jumper-label">Section A</span>
+            <span class="sj-chevron">▾</span>
+          </button>
+          <div class="section-jumper-menu" id="section-jumper-menu" style="display:none;"></div>
+        </div>
+      </div>
+
+      <!-- White Pill Progress Bar -->
+      <div class="progress-bar-wrap">
+        <button type="button" class="q-close-btn" onclick="cancelInterview()" title="Save &amp; Exit">✕</button>
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span id="progress-text">1 / 29</span>
+      </div>
+
+      <!-- Main Question & Options Card -->
+      <div class="q-card" id="q-card">
+        <div class="q-question-box">
+          <div class="q-box-top">
+            <div class="q-box-main">
+              <div class="q-badges-row">
+                <div class="q-section-pill" id="q-section-pill">
+                  <span class="q-sec-icon">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                      <rect x="3" y="2" width="18" height="20" rx="4" fill="#3b82f6" />
+                      <path d="M7 8H17M7 12H17M7 16H13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+                    </svg>
+                  </span>
+                  <span id="q-section">SECTION A</span>
+                </div>
+                <div id="q-id">Q1</div>
+              </div>
+              <div id="q-text"></div>
+            </div>
+
+            <!-- Decorative Clipboard Graphic (Shown on Knowledge Section F or Pre-Screening) -->
+            <div class="q-box-art" id="q-box-art" style="display:none;">
+              <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="60" cy="58" r="42" fill="#e0f2fe" opacity="0.8" />
+                <path d="M30 88 C16 80, 14 66, 22 63 C30 60, 36 74, 38 85 Z" fill="#10b981" />
+                <path d="M90 82 C104 74, 108 60, 98 57 C90 54, 84 68, 82 80 Z" fill="#22c55e" />
+                <g transform="rotate(-6 60 58)">
+                  <rect x="32" y="18" width="56" height="74" rx="8" fill="#ffffff" stroke="#3b82f6"
+                    stroke-width="3.5" />
+                  <path d="M48 18 V14 C48 11 50 9 53 9 H67 C70 9 72 11 72 14 V18 H48 Z" fill="#2563eb" />
+                  <circle cx="60" cy="44" r="13" fill="#10b981" />
+                  <path d="M54 44 L58 48 L67 39" stroke="#ffffff" stroke-width="3" stroke-linecap="round"
+                    stroke-linejoin="round" />
+                  <rect x="42" y="65" width="6" height="6" rx="1.5" fill="#93c5fd" />
+                  <rect x="52" y="67" width="26" height="3" rx="1.5" fill="#dbeafe" />
+                  <rect x="42" y="75" width="6" height="6" rx="1.5" fill="#93c5fd" />
+                  <rect x="52" y="77" width="20" height="3" rx="1.5" fill="#dbeafe" />
+                </g>
+              </svg>
+            </div>
+          </div>
+
+          <div class="q-instruction-box" id="q-instruction-box" style="display:none;">
+            <span class="q-instr-icon">!</span>
+            <div id="q-instruction"></div>
+          </div>
+        </div>
+
+        <div id="options-container"></div>
+      </div>
+
+      <!-- Bottom Navigation Buttons -->
+      <div class="q-nav">
+        <button type="button" id="btn-prev" onclick="goPrevious()">
+          <span class="q-nav-arrow">←</span>
+          <span>Back</span>
+        </button>
+        <button type="button" id="btn-next" onclick="goNext()">
+          <span id="btn-next-label">Next</span>
+          <span class="q-nav-arrow">→</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== THANK YOU SCREEN ===== -->
+  <div id="screen-thankyou" class="screen">
+    <div class="login-bg-shapes">
+      <div class="bg-orb orb-top-left-blue"></div>
+      <div class="bg-orb orb-top-right-yellow"></div>
+      <div class="bottom-waves-container">
+        <div class="wave-layer wave-layer-1"></div>
+        <div class="wave-layer wave-layer-2"></div>
+      </div>
+    </div>
+    <div class="ty-container">
+      <div class="ty-logo-wrap">
+        <img src="logo.png" alt="Logo" onerror="this.src='icon-192.png'">
+      </div>
+      <h3 class="ty-brand">ICMR STS Research</h3>
+
+      <div class="ty-graphic">
+        <svg viewBox="0 0 260 230" class="ty-clipboard" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="boardBorder" x1="50" y1="30" x2="190" y2="200" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#6366f1" />
+              <stop offset="100%" stop-color="#38bdf8" />
+            </linearGradient>
+            <linearGradient id="checkGrad" x1="100" y1="65" x2="155" y2="120" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#34d399" />
+              <stop offset="100%" stop-color="#10b981" />
+            </linearGradient>
+          </defs>
+          <!-- Soft Halo Behind Clipboard -->
+          <circle cx="130" cy="125" r="78" fill="#e0f2fe" opacity="0.7" />
+
+          <!-- Botanical Leaves Left & Right -->
+          <path d="M72 182 C45 170, 38 145, 52 140 C65 136, 78 160, 82 178 Z" fill="#10b981" />
+          <path d="M68 190 C42 188, 30 172, 42 165 C55 158, 70 175, 76 188 Z" fill="#34d399" />
+          <path d="M185 168 C210 155, 222 128, 206 122 C192 118, 178 145, 175 165 Z" fill="#22c55e" />
+          <path d="M188 180 C215 176, 228 158, 214 150 C200 142, 185 164, 180 178 Z" fill="#10b981" />
+
+          <!-- Confetti / Floating Rays -->
+          <rect x="42" y="68" width="12" height="5" rx="2.5" transform="rotate(35 42 68)" fill="#84cc16" />
+          <rect x="24" y="102" width="14" height="5" rx="2.5" transform="rotate(20 24 102)" fill="#f59e0b" />
+          <rect x="30" y="140" width="12" height="5" rx="2.5" transform="rotate(-15 30 140)" fill="#14b8a6" />
+          <rect x="212" y="80" width="12" height="5" rx="2.5" transform="rotate(-30 212 80)" fill="#3b82f6" />
+          <rect x="225" y="110" width="13" height="5" rx="2.5" transform="rotate(-18 225 110)" fill="#84cc16" />
+          <rect x="218" y="152" width="13" height="5" rx="2.5" transform="rotate(18 218 152)" fill="#8b5cf6" />
+
+          <!-- Tilted Clipboard Group -->
+          <g transform="rotate(-6 130 125)">
+            <rect x="68" y="42" width="124" height="154" rx="16" fill="#ffffff" stroke="url(#boardBorder)"
+              stroke-width="8" />
+            <!-- Top Clip -->
+            <path d="M104 42 V34 C104 28 109 24 115 24 H145 C151 24 156 28 156 34 V42 H104 Z" fill="#2563eb" />
+            <circle cx="130" cy="31" r="4" fill="#ffffff" />
+
+            <!-- Big Green Checkmark Circle -->
+            <circle cx="130" cy="95" r="28" fill="url(#checkGrad)" />
+            <path d="M117 95 L126 104 L144 85" stroke="#ffffff" stroke-width="6" stroke-linecap="round"
+              stroke-linejoin="round" />
+
+            <!-- Checklist Rows -->
+            <rect x="90" y="140" width="12" height="12" rx="3" fill="#bfdbfe" />
+            <path d="M93 146 L96 149 L100 143" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+            <rect x="110" y="143" width="58" height="6" rx="3" fill="#dbeafe" />
+
+            <rect x="90" y="160" width="12" height="12" rx="3" fill="#bfdbfe" />
+            <path d="M93 166 L96 169 L100 163" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+            <rect x="110" y="163" width="46" height="6" rx="3" fill="#dbeafe" />
+          </g>
+
+          <!-- Top-Right Glowing Star Pop -->
+          <g class="ty-star">
+            <path d="M188 18 L193 30 L206 32 L196 41 L198 54 L188 47 L177 54 L179 41 L170 32 L183 30 Z" fill="#10b981"
+              stroke="#34d399" stroke-width="2" stroke-linejoin="round" />
+            <path d="M188 26 L190 32 L197 33 L192 38 L193 44 L188 40 L183 44 L184 38 L179 33 L186 32 Z"
+              fill="#ffffff" />
+            <line x1="168" y1="16" x2="162" y2="10" stroke="#10b981" stroke-width="3" stroke-linecap="round" />
+            <line x1="208" y1="16" x2="214" y2="10" stroke="#84cc16" stroke-width="3" stroke-linecap="round" />
+            <line x1="215" y1="36" x2="223" y2="36" stroke="#eab308" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+
+      <h1 class="ty-title">Thank You,<br><span id="ty-name" class="ty-name-highlight">Topper!</span></h1>
+      <p class="ty-subtitle">You completed <strong id="ty-count" class="ty-count-num">3</strong> interviews
+        successfully.</p>
+
+      <div class="ty-message-pill">
+        <span class="ty-pill-icon">
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M18 30V16" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M18 22C12 22 9 17 10 12C15 12 18 16 18 22Z" fill="#22c55e" stroke="#16a34a" stroke-width="2"
+              stroke-linejoin="round" />
+            <path d="M18 18C24 18 27 13 26 8C21 8 18 12 18 18Z" fill="#4ade80" stroke="#16a34a" stroke-width="2"
+              stroke-linejoin="round" />
+            <path d="M14 30H22" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round" />
+            <line x1="18" y1="3" x2="18" y2="6" stroke="#eab308" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="9" y1="7" x2="11" y2="9" stroke="#84cc16" stroke-width="2.2" stroke-linecap="round" />
+            <line x1="27" y1="7" x2="25" y2="9" stroke="#eab308" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span id="ty-message-text">Great work! Keep going, you're making a difference!</span>
+      </div>
+
+      <button class="ty-btn" onclick="returnHomeFromThankYou()">
+        <span>Back to Home</span>
+        <span class="ty-btn-arrow">→</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== DATA VIEW SCREEN ===== -->
+  <div id="screen-data" class="screen data-manager-screen">
+    <div class="data-top-nav">
+      <div class="data-brand-left">
+        <button class="btn-back-dashboard" onclick="showScreen('dashboard');loadDashboard();"
+          title="Return to Dashboard">
+          <span class="back-arrow">←</span>
+          <span>Dashboard</span>
+        </button>
+        <div class="data-brand">
+          <img src="logo.png" alt="ICMR STS" class="app-logo" onerror="this.src='icon-192.png'">
+          <span class="logo">ICMR STS</span>
+        </div>
+      </div>
+      <div class="data-top-actions">
+        <button class="btn-outline-green" onclick="exportExcel()" id="data-export-excel-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="5" y="2" width="16" height="20" rx="2.5" fill="#22c55e" />
+            <rect x="12" y="5.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+            <rect x="12" y="9.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+            <rect x="12" y="13.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+            <rect x="12" y="17.5" width="6" height="2" rx="0.5" fill="#dcfce7" />
+            <rect x="2" y="6" width="11" height="12" rx="2" fill="#15803d" stroke="#ffffff" stroke-width="1.2" />
+            <path d="M5 9.2L10 14.8M10 9.2L5 14.8" stroke="#ffffff" stroke-width="1.8" stroke-linecap="round" />
+          </svg>
+          <span>Export Excel</span>
+        </button>
+        <button class="btn-outline-purple" onclick="exportJSON()" id="data-export-json-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="2" width="16" height="20" rx="2.5" fill="#8b5cf6" />
+            <path d="M8 8H16M8 12H16M8 16H13" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span>Export JSON</span>
+        </button>
+        <button class="btn-outline-red" onclick="exportMyPDF()" id="data-export-pdf-btn">
+          <span>📄</span>
+          <span id="data-pdf-label">Export PDF</span>
+        </button>
+        <button class="btn-outline-yellow" onclick="triggerImport()" id="data-import-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path
+              d="M3 6C3 4.89543 3.89543 4 5 4H9.17157C9.70201 4 10.2107 4.21071 10.5858 4.58579L12.4142 6.41421C12.7893 6.78929 13.298 7 13.8284 7H19C20.1046 7 21 7.89543 21 9V18C21 19.1046 20.1046 20 19 20H5C3.89543 20 3 19.1046 3 18V6Z"
+              fill="#f59e0b" />
+          </svg>
+          <span>Import</span>
+        </button>
+        <div class="user-avatar-circle" onclick="showScreen('dashboard');loadDashboard();" title="Return to Dashboard"
+          style="cursor:pointer; width:38px; height:38px; background:#dbeafe; color:#2563eb; display:flex; align-items:center; justify-content:center; border-radius:50%; flex-shrink:0;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+            <path
+              d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div class="data-content-modern">
+      <div class="records-card-modern" id="records-card-section">
+        <div class="rc-header">
+          <h3 class="rc-title">
+            <span class="rc-title-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <rect x="4" y="2" width="16" height="20" rx="3" fill="#dbeafe" stroke="#3b82f6" stroke-width="2" />
+                <path d="M8 8H16M8 12H16M8 16H12" stroke="#2563eb" stroke-width="2" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span>Records</span>
+          </h3>
+          <div class="rc-search">
+            <input type="text" id="record-search" placeholder="🔍 Search..." oninput="filterRecords()">
+          </div>
+        </div>
+        <div class="data-table-wrap modern-table-wrap">
+          <table class="data-table modern-table">
+            <thead>
+              <tr>
+                <th>Patient ID</th>
+                <th>Interviewer</th>
+                <th>Date</th>
+                <th>Time</th>
+                <th>Status</th>
+                <th>Occupation</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="data-tbody"></tbody>
+          </table>
+        </div>
+        <div id="data-count" style="text-align:right; font-size:0.85rem; color:var(--text-muted); margin-top:8px;">
+        </div>
+      </div>
+
+      <!-- Analysis Section -->
+      <div id="analysis-panel" class="analysis-panel-modern"></div>
+    </div>
+  </div>
+
+  <!-- ===== VIEW RECORD MODAL ===== -->
+  <div id="view-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card"
+      style="max-width: 600px; width: 90%; max-height: 85vh; padding: 20px; display: flex; flex-direction: column;">
+      <div
+        style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border); padding-bottom: 10px; margin-bottom: 15px;">
+        <h3 style="margin: 0; color: var(--text-primary); font-family: var(--font);">Record Details</h3>
+        <button onclick="closeViewModal()"
+          style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <div id="view-modal-content"
+        style="flex: 1; overflow-y: auto; text-align: left; font-size: 0.95rem; line-height: 1.5; color: var(--text-secondary);">
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LEADERBOARD MODAL ===== -->
+  <div id="leaderboard-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card lb-modal-card">
+      <div class="lb-modal-header">
+        <h3>🏆 Participant Leaderboard</h3>
+        <button onclick="closeLeaderboardModal()" class="lb-close-btn">&times;</button>
+      </div>
+      <div id="lb-my-rank" class="lb-my-rank-banner"></div>
+      <div class="lb-controls">
+        <input type="text" id="lb-search" placeholder="🔍 Search ID or name..." oninput="renderLeaderboardRows()">
+        <select id="lb-filter" onchange="renderLeaderboardRows()">
+          <option value="all">All Participants</option>
+          <option value="collectors">Students (26001–26100)</option>
+          <option value="active">Active (&ge; 1 Completed)</option>
+          <option value="invigilators">Invigilators (INV / Admin)</option>
+        </select>
+      </div>
+      <div class="lb-table-wrap">
+        <table class="data-table modern-table lb-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>ID</th>
+              <th>Name</th>
+              <th>Completed</th>
+              <th>Drafts</th>
+              <th>Synced</th>
+            </tr>
+          </thead>
+          <tbody id="lb-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== PDF EXPORT OPTIONS MODAL (OLD IDS: SUPREME & SUPERUSER) ===== -->
+  <div id="pdf-export-modal" class="modal-overlay" style="display:none;">
+    <div class="modal-card pdf-modal-card">
+      <div class="lb-modal-header">
+        <h3>📄 Export PDF</h3>
+        <button onclick="closePdfExportModal()" class="lb-close-btn">&times;</button>
+      </div>
+      <p class="pdf-modal-desc">Choose which records to include in the PDF report:</p>
+      <div class="pdf-scope-options">
+        <label class="pdf-scope-option">
+          <input type="radio" name="pdf-scope" value="mine" checked onchange="onPdfScopeChange()">
+          <span><strong>Only My Records</strong> (<span id="pdf-mine-count">0</span>)</span>
+        </label>
+        <label class="pdf-scope-option">
+          <input type="radio" name="pdf-scope" value="specific" onchange="onPdfScopeChange()">
+          <span><strong>Specific User</strong></span>
+        </label>
+        <div id="pdf-user-select-wrap" style="display:none; margin: 4px 0 6px 26px;">
+          <select id="pdf-user-select" class="pdf-user-select"></select>
+        </div>
+        <label class="pdf-scope-option">
+          <input type="radio" name="pdf-scope" value="all" onchange="onPdfScopeChange()">
+          <span><strong>All Records (All Participants)</strong> (<span id="pdf-all-count">0</span>)</span>
+        </label>
+      </div>
+      <div class="modal-actions" style="margin-top: 16px;">
+        <button class="modal-btn cancel" onclick="closePdfExportModal()">Cancel</button>
+        <button class="modal-btn confirm" onclick="confirmOldUserPdfExport()">Download PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CDN Libraries (cached by Service Worker) -->
+  <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+  <script src="https://cdn.sheetjs.com/xlsx-0.20.1/package/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+  <!-- Firebase Scripts (compat version for simple offline implementation) -->
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.11.0/firebase-firestore-compat.js"></script>
+
+  <script src="questionnaire-data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
